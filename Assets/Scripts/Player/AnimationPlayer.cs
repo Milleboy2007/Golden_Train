@@ -15,6 +15,7 @@ public class AnimationPlayer : MonoBehaviour
     private static readonly int ParametrePunch = Animator.StringToHash("Punch");
     private static readonly int ParametreJump = Animator.StringToHash("Jump");
     private static readonly int ParametreIsAiming = Animator.StringToHash("isAiming");
+    private bool isAiming = false;
 
     private Vector3 dernierePosition;
 
@@ -65,5 +66,11 @@ public class AnimationPlayer : MonoBehaviour
     public void SwitchAim(bool newState)
     {
         animator.SetBool(ParametreIsAiming, newState);
+        isAiming = newState;
+    }
+
+    public bool getAimingState()
+    {
+        return isAiming;
     }
 }
