@@ -447,6 +447,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimationPlayer
   animator: {fileID: 712848878976246430}
   vitesseCourse: 5
+  lissageVitesse: 0.08
 --- !u!114 &7163614499421913657
 MonoBehaviour:
   m_ObjectHideFlags: 0
