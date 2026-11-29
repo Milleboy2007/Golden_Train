@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 54152469a4750af42a79c45c8158da58, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 123.46504
+      value: 12.628581
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 54152469a4750af42a79c45c8158da58, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.000007867813
+      value: 0.00000035762787
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 54152469a4750af42a79c45c8158da58, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 127.2559
+      value: 13.217417
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 54152469a4750af42a79c45c8158da58, type: 3}
       propertyPath: m_LocalRotation.w
@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 54152469a4750af42a79c45c8158da58, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 54152469a4750af42a79c45c8158da58, type: 3}
       propertyPath: m_Controller
       value: 
@@ -76,6 +80,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 54152469a4750af42a79c45c8158da58, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6372122212423857504}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 54152469a4750af42a79c45c8158da58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7163614499421913657}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 54152469a4750af42a79c45c8158da58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 969173221113770403}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 54152469a4750af42a79c45c8158da58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5998471108306368933}
   m_SourcePrefab: {fileID: 100100000, guid: 54152469a4750af42a79c45c8158da58, type: 3}
 --- !u!95 &712848878976246430 stripped
 Animator:
@@ -171,3 +184,45 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimationPlayer
   animator: {fileID: 712848878976246430}
   vitesseCourse: 5
+--- !u!114 &7163614499421913657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6075197839542559326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04e7fb7bcef466d43a3a9c5d3aa1c89e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxHealth: 100
+  healthBar: {fileID: 0}
+--- !u!114 &969173221113770403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6075197839542559326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 698b1ff5df4dd2c409e799c325643b37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageEffect
+  tachesDeSang: {fileID: 0}
+  dureeDisparitionSang: 2
+--- !u!114 &5998471108306368933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6075197839542559326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b348af01666dc294d9dc62c456691c0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
+  med_BottleCollected: 0
+  ammo_Reserve: 0

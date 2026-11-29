@@ -38,7 +38,7 @@ public class PlayerHealth : MonoBehaviour
         {
             Debug.Log("Aïe ! Le joueur perd " + damageValue + " PV. Reste : " + currentHealth);
 
-            if (animator != null) animator.SetTrigger("TakeDamage");
+            if (animator != null) animator.SetTrigger("Degats");
             if (PlayerDamageScript != null) PlayerDamageScript.DeclencherEffet();
 
             UpdateSlider();
