@@ -54,7 +54,6 @@ public class PlayerController : MonoBehaviour
         direction = Vector3.ClampMagnitude(directionRelative, 1f);
 
         if(Input.GetButtonDown("Jump") && estAuSol) veutSauter = true;
-        if(Input.GetKeyDown(KeyCode.Q)) animationPlayerScript.JouerPunch();
         
         UseItem();
     }

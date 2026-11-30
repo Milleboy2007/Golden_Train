@@ -34,6 +34,8 @@ public class PlayerAttack : MonoBehaviour
         }
 
         if(Input.GetButtonDown("Fire1") && armeScript != null && animationPlayerScript.getAimingState()) AttaqueDistance();
+
+        if(Input.GetKeyDown(KeyCode.Q)) animationPlayerScript.JouerPunch();
     }
 
     void AttaqueDistance()
