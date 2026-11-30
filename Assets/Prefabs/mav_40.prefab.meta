@@ -1,7 +1,13 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Prefabs/mav_40.prefab.meta
 guid: 7b64adbde49efcc4880855fabdf64859
 PrefabImporter:
+========
+guid: 56b9daf8f74153e4295cc1e6bc0ed49f
+NativeFormatImporter:
+>>>>>>>> 0dfa7bb8b125233a25b80f49da286152d6702c0f:Assets/Scenes/TRAIN/LightingData.asset.meta
   externalObjects: {}
+  mainObjectFileID: 112000000
   userData: 
   assetBundleName: 
   assetBundleVariant: 

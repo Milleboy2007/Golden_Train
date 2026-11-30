@@ -1,6 +1,11 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/_Recovery/0.unity.meta
 guid: 6b5303e4ca36e034ab17164f9251036d
 DefaultImporter:
+========
+guid: 546df7d9537e57145b5c07ed0bbebb17
+PrefabImporter:
+>>>>>>>> 0dfa7bb8b125233a25b80f49da286152d6702c0f:Assets/Prefabs/3d-model.prefab.meta
   externalObjects: {}
   userData: 
   assetBundleName: 

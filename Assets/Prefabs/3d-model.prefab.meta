@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Prefabs/3d-model.prefab.meta
 guid: 546df7d9537e57145b5c07ed0bbebb17
+========
+guid: 0bee707927fad43479fc6607e5df069a
+>>>>>>>> 0dfa7bb8b125233a25b80f49da286152d6702c0f:Assets/Prefabs/Train_Speedy.prefab.meta
 PrefabImporter:
   externalObjects: {}
   userData: 
