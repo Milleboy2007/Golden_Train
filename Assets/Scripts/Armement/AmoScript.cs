@@ -26,7 +26,7 @@ public class AmoScript : MonoBehaviour
         rb.linearVelocity = direction.normalized * speed;
     }
 
-    private void OnTiggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
         if(other.CompareTag("Player") || other.isTrigger) return;
 
