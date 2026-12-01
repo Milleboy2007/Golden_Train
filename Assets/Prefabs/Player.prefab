@@ -221,40 +221,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3026456880071779182, guid: fd6a9cf95b81ec54fa969d57cc2710f4, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3955916893398529427}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fd6a9cf95b81ec54fa969d57cc2710f4, type: 3}
 --- !u!4 &3728292261573162854 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2399278218751736276, guid: fd6a9cf95b81ec54fa969d57cc2710f4, type: 3}
-  m_PrefabInstance: {fileID: 1366416825715297970}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &4104572162006298076 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3026456880071779182, guid: fd6a9cf95b81ec54fa969d57cc2710f4, type: 3}
-  m_PrefabInstance: {fileID: 1366416825715297970}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &3955916893398529427
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4104572162006298076}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45cce691cfc3d4341a2f4628156330d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Arme
-  pointDeTir: {fileID: 7361762515849407856}
-  cadenceTir: 0.2
-  degats: 15
-  amoPrefab: {fileID: 8527648182329289889, guid: 04869d0d6bac81648ab4efd2ee73bf9c, type: 3}
---- !u!4 &7361762515849407856 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8420676725404197826, guid: fd6a9cf95b81ec54fa969d57cc2710f4, type: 3}
   m_PrefabInstance: {fileID: 1366416825715297970}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &7938804572570032115 stripped
@@ -366,6 +337,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 54152469a4750af42a79c45c8158da58, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7277930304580369272}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 54152469a4750af42a79c45c8158da58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3602483636109578358}
   m_SourcePrefab: {fileID: 100100000, guid: 54152469a4750af42a79c45c8158da58, type: 3}
 --- !u!4 &194355418200804044 stripped
 Transform:
@@ -552,12 +526,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9008723270c6954cb9671a0944179ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
-  armeScript: {fileID: 3955916893398529427}
+  armeScript: {fileID: 0}
   meleeRate: 0.6
   meleeDegat: 15
   meleePoint: {fileID: 4670109414570599091}
   attackRange: 0.8
   cameraTransform: {fileID: 0}
+--- !u!81 &3602483636109578358
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6075197839542559326}
+  m_Enabled: 1
 --- !u!4 &6846773890297362660 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 54152469a4750af42a79c45c8158da58, type: 3}

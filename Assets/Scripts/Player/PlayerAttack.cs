@@ -46,7 +46,12 @@ public class PlayerAttack : MonoBehaviour
 
     void AttaqueDistance()
     {
-        if(InventoryManager.Instance.GetAmmoCount() <= 0 || armeScript == null) return;
+        if(InventoryManager.Instance == null|| armeScript == null) return;
+        if(InventoryManager.Instance.GetAmmoCount() <= 0)
+        {
+            armeScript.JouerSonVide();
+            return;
+        }
 
         if (armeScript.Tirer(cameraTransform.forward))
         {

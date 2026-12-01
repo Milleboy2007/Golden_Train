@@ -1,4 +1,5 @@
 using System.Collections;
+using UnityEditor.Timeline.Actions;
 using UnityEngine;
 
 public class Arme : MonoBehaviour
@@ -13,6 +14,15 @@ public class Arme : MonoBehaviour
     [SerializeField] private Light lumiereFlash;
     [SerializeField] private float dureeFlash = 0.05f;
     [SerializeField] private ParticleSystem particulesFlash;
+
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip sonTir;
+    [SerializeField] private AudioClip sonVide;
+    [SerializeField, Range(0f, 1f)] private float volumeTir = 0.8f;
+    [SerializeField] private float pitchMin = 0.94f;
+    [SerializeField] private float pitchMax = 1.06f;
+
     private Coroutine flashCoroutine;
 
     private float tempsNextTir;
@@ -36,6 +46,7 @@ public class Arme : MonoBehaviour
         }
 
         JouerFlash();
+        JouerSon(sonTir, volumeTir);
 
         return true;
     }
@@ -61,5 +72,19 @@ public class Arme : MonoBehaviour
         yield return new WaitForSeconds(dureeFlash);
         lumiereFlash.enabled = false;
         flashCoroutine = null;
+    }
+
+    private void JouerSon(AudioClip clip, float vol)
+    {
+        if(audioSource == null || clip == null) return;
+        audioSource.pitch = Random.Range(pitchMin, pitchMax);
+        audioSource.PlayOneShot(clip, vol);
+    }
+
+    public void JouerSonVide()
+    {
+        if(!PeutTirer()) return;
+        tempsNextTir = Time.time + cadenceTir;
+        JouerSon(sonVide, volumeTir * 0.7f);
     }
 }
