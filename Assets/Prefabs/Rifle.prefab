@@ -123,10 +123,37 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 76e88fb03c49565438ff4fe892c75843, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8996556461050435905}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 76e88fb03c49565438ff4fe892c75843, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -340715106018695810}
   m_SourcePrefab: {fileID: 100100000, guid: 76e88fb03c49565438ff4fe892c75843, type: 3}
 --- !u!4 &2399278218751736276 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 76e88fb03c49565438ff4fe892c75843, type: 3}
   m_PrefabInstance: {fileID: 2792596456869600831}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3026456880071779182 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 76e88fb03c49565438ff4fe892c75843, type: 3}
+  m_PrefabInstance: {fileID: 2792596456869600831}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-340715106018695810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3026456880071779182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45cce691cfc3d4341a2f4628156330d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Arme
+  pointDeTir: {fileID: 8420676725404197826}
+  cadenceTir: 0.2
+  degats: 15
+  amoPrefab: {fileID: 8527648182329289889, guid: 04869d0d6bac81648ab4efd2ee73bf9c, type: 3}
+  lumiereFlash: {fileID: 0}
+  dureeFlash: 0.05
+  particulesFlash: {fileID: 0}

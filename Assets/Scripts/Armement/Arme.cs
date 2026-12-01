@@ -1,12 +1,19 @@
-using UnityEditor;
+using System.Collections;
 using UnityEngine;
 
 public class Arme : MonoBehaviour
 {
+    [Header("Tir")]
     [SerializeField] private Transform pointDeTir;
     [SerializeField] private float cadenceTir = 0.2f;
     [SerializeField] private int degats = 15;
     [SerializeField] private GameObject amoPrefab;
+
+    [Header("Effets")]
+    [SerializeField] private Light lumiereFlash;
+    [SerializeField] private float dureeFlash = 0.05f;
+    [SerializeField] private ParticleSystem particulesFlash;
+    private Coroutine flashCoroutine;
 
     private float tempsNextTir;
     public bool PeutTirer() => Time.time >= tempsNextTir;
@@ -28,6 +35,31 @@ public class Arme : MonoBehaviour
             amoScript.ConfigurerDegats(degats, dir);
         }
 
+        JouerFlash();
+
         return true;
+    }
+
+    private void JouerFlash()
+    {
+        if(particulesFlash != null)
+        {
+            particulesFlash.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            particulesFlash.Play();
+        }
+
+        if(lumiereFlash != null)
+        {
+            if(flashCoroutine != null) StopCoroutine(flashCoroutine);
+            flashCoroutine = StartCoroutine(FlashLumiereCoroutine());
+        }
+    }
+
+    private IEnumerator FlashLumiereCoroutine()
+    {
+        lumiereFlash.enabled = true;
+        yield return new WaitForSeconds(dureeFlash);
+        lumiereFlash.enabled = false;
+        flashCoroutine = null;
     }
 }
