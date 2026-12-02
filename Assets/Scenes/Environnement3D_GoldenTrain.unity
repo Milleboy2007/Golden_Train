@@ -258,7 +258,6 @@ GameObject:
   m_Component:
   - component: {fileID: 330585546}
   - component: {fileID: 330585545}
-  - component: {fileID: 330585544}
   - component: {fileID: 330585547}
   - component: {fileID: 330585548}
   - component: {fileID: 330585549}
@@ -269,14 +268,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &330585544
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 330585543}
-  m_Enabled: 1
 --- !u!20 &330585545
 Camera:
   m_ObjectHideFlags: 0
@@ -412,12 +403,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccf37135bc02baf48b209f5a7b0d1469, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraSuivie
-  player: {fileID: 0}
+  player: {fileID: 1801990355}
   distanceWithPlayer: 5
   mouseDPI: 3
   highDecal: {x: 0, y: 1.5, z: 0}
   minAngle: -20
   maxAngle: 60
+  fovTPS: 60
+  fpsDecal: {x: 0, y: 1.65, z: 0}
+  fpsMouseDPI: 1.8
+  minAngleFPS: -70
+  maxAngleFPS: 70
+  fovFPS: 48
+  vitesseTransition: 12
+  viseurUI: {fileID: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -626,6 +625,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1801990355 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6846773890297362660, guid: 060ad472435466845bee1525404d8522, type: 3}
+  m_PrefabInstance: {fileID: 1904278713}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1880091065 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2951122315249386348, guid: 6c6bd11ddf1836e488c9bf821e966ddd, type: 3}
@@ -695,6 +699,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5878984214281616493, guid: 060ad472435466845bee1525404d8522, type: 3}
+      propertyPath: cameraTransform
+      value: 
+      objectReference: {fileID: 330585546}
     - target: {fileID: 6846773890297362660, guid: 060ad472435466845bee1525404d8522, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -707,6 +715,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7277930304580369272, guid: 060ad472435466845bee1525404d8522, type: 3}
+      propertyPath: cameraTransform
+      value: 
+      objectReference: {fileID: 330585546}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -781,7 +793,7 @@ GameObject:
   - component: {fileID: 2046772873}
   - component: {fileID: 2046772872}
   - component: {fileID: 2046772871}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Sol
   m_TagString: Untagged
   m_Icon: {fileID: 0}
