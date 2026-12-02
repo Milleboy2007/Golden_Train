@@ -21,11 +21,13 @@ public class PlayerController : MonoBehaviour
     
     private Rigidbody corps;
     private Vector3 direction;
+    private PlayerAudio playerAudioScript;
 
     private void Awake() 
     {
         corps = GetComponent<Rigidbody>();
         animationPlayerScript = GetComponent<AnimationPlayer>();
+        playerAudioScript = GetComponent<PlayerAudio>();
         
         // Si aucune caméra n'est assignée dans l'inspecteur, on prend la caméra principale
         if (cameraTransform == null) cameraTransform = Camera.main.transform;
@@ -64,11 +66,14 @@ public class PlayerController : MonoBehaviour
         if (veutSauter)
         {
             animationPlayerScript.JouerJump();
+            playerAudioScript?.JouerSaut();
             corps.AddForce(Vector3.up * forceSaut, ForceMode.Impulse);
             veutSauter = false;
         }
 
         corps.MovePosition(corps.position + direction * vitesse * Time.fixedDeltaTime);
+
+        playerAudioScript?.MettreAJourPas(direction.sqrMagnitude > 0.01f, estAuSol, Time.fixedDeltaTime);
 
         if (animationPlayerScript.getAimingState())
         {

@@ -16,10 +16,12 @@ public class PlayerAttack : MonoBehaviour
     private AnimationPlayer animationPlayerScript;
     private CameraSuivie cameraSuivie;
     private float tempsProchaineMelee = 0f;
+    private PlayerAudio playerAudioScript;
 
     void Awake()
     {
         animationPlayerScript = GetComponent<AnimationPlayer>();
+        playerAudioScript = GetComponent<PlayerAudio>();
         
         // Si aucune caméra n'est assignée dans l'inspecteur, on prend la caméra principale
         if (cameraTransform == null) cameraTransform = Camera.main.transform;
@@ -64,6 +66,7 @@ public class PlayerAttack : MonoBehaviour
         if (Time.time < tempsProchaineMelee) return;
         tempsProchaineMelee = Time.time + meleeRate;
         animationPlayerScript.JouerPunch();
+        playerAudioScript?.JouerMeleeSwing();
 
         if(meleePoint == null) {
             Debug.Log("MeleePoint non assigner dans PlayerAttack!");
@@ -71,14 +74,17 @@ public class PlayerAttack : MonoBehaviour
         }
 
         Collider[] objetsTouches = Physics.OverlapSphere(meleePoint.position, attackRange);
-
+        bool aToucheEnnemi = false;
         foreach(Collider objet in objetsTouches)
         {
             if(!objet.CompareTag("Enemy")) continue;
+            aToucheEnnemi = true;
             Debug.Log($"Coup au corps-a-corps sur {objet.name} pour {meleeDegat} degats!");
 
             //TODO: Enlever la vie
         }
+
+        if(aToucheEnnemi) playerAudioScript?.JouerMeleeImpact();
     }
 
     void OnDrawGizmosSelected()

@@ -1097,6 +1097,10 @@ PrefabInstance:
       propertyPath: cameraTransform
       value: 
       objectReference: {fileID: 330585546}
+    - target: {fileID: 7952682640909365219, guid: 060ad472435466845bee1525404d8522, type: 3}
+      propertyPath: intervallePas
+      value: 0.7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
