@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class InventoryManager : MonoBehaviour
@@ -8,6 +9,11 @@ public class InventoryManager : MonoBehaviour
     private int med_BottleCollected = 0;
     [SerializeField]
     private int ammo_Reserve = 0;
+
+    [SerializeField]
+    public TMP_Text AmmoHUD;
+    [SerializeField]
+    public TMP_Text HealthHUD;
 
     private PlayerHealth playerHealth;
 
@@ -20,13 +26,14 @@ public class InventoryManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-
+        UpdateHUD();
         Instance = this;
     }
     public void AddHealthBottle(int valeur)
     {
         med_BottleCollected += valeur;
         Debug.Log($"Health Bottle : {med_BottleCollected}");
+        UpdateHUD();
 
     }
 
@@ -43,12 +50,14 @@ public class InventoryManager : MonoBehaviour
             playerHealth.AddHealth(25);
             med_BottleCollected -= 1;
         }
+        UpdateHUD();
     }
 
     public void AddAmmo(int valeur)
     {
         ammo_Reserve += valeur;
         Debug.Log($"Ammo : {ammo_Reserve}");
+        UpdateHUD();
     }
 
     public void UseAmmo()
@@ -62,10 +71,17 @@ public class InventoryManager : MonoBehaviour
         {
             Debug.Log("No Ammo");
         }
+        UpdateHUD();
     }
 
     public int GetAmmoCount()
     {
         return ammo_Reserve;
+    }
+
+    private void UpdateHUD()
+    {
+        AmmoHUD.text = $": {ammo_Reserve}";
+        HealthHUD.text = $": {med_BottleCollected}";
     }
 }
