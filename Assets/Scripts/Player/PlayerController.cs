@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -20,17 +21,16 @@ public class PlayerController : MonoBehaviour
     
     private Rigidbody corps;
     private Vector3 direction;
+    private PlayerAudio playerAudioScript;
 
     private void Awake() 
     {
         corps = GetComponent<Rigidbody>();
         animationPlayerScript = GetComponent<AnimationPlayer>();
+        playerAudioScript = GetComponent<PlayerAudio>();
         
         // Si aucune caméra n'est assignée dans l'inspecteur, on prend la caméra principale
-        if (cameraTransform == null)
-        {
-            cameraTransform = Camera.main.transform;
-        }
+        if (cameraTransform == null) cameraTransform = Camera.main.transform;
     }
 
     private void Update()
@@ -56,11 +56,7 @@ public class PlayerController : MonoBehaviour
         direction = Vector3.ClampMagnitude(directionRelative, 1f);
 
         if(Input.GetButtonDown("Jump") && estAuSol) veutSauter = true;
-        if(Input.GetKeyDown(KeyCode.Q)) animationPlayerScript.JouerPunch();
-
-        if(Input.GetButtonDown("Fire2")) animationPlayerScript.SwitchAim(true);
-        if(Input.GetButtonUp("Fire2")) animationPlayerScript.SwitchAim(false);
-
+        
         UseItem();
     }
 
@@ -70,16 +66,31 @@ public class PlayerController : MonoBehaviour
         if (veutSauter)
         {
             animationPlayerScript.JouerJump();
+            playerAudioScript?.JouerSaut();
             corps.AddForce(Vector3.up * forceSaut, ForceMode.Impulse);
             veutSauter = false;
         }
 
         corps.MovePosition(corps.position + direction * vitesse * Time.fixedDeltaTime);
-        
-        if (direction.sqrMagnitude <= 0.001f) return;
-        
-        Quaternion cible = Quaternion.LookRotation(direction, Vector3.up);
-        corps.MoveRotation(Quaternion.Slerp(corps.rotation, cible, vitesseRotation * Time.fixedDeltaTime));
+
+        playerAudioScript?.MettreAJourPas(direction.sqrMagnitude > 0.01f, estAuSol, Time.fixedDeltaTime);
+
+        if (animationPlayerScript.getAimingState())
+        {
+            Vector3 camForward = cameraTransform.forward;
+            camForward.y = 0f;
+
+            if(camForward.sqrMagnitude > 0.001f)
+            {
+                Quaternion cible = Quaternion.LookRotation(camForward, Vector3.up);
+                corps.MoveRotation(Quaternion.Slerp(corps.rotation, cible, vitesseRotation * Time.fixedDeltaTime));
+            }
+        }
+        else if(direction.sqrMagnitude > 0.001f)
+        {
+            Quaternion cible = Quaternion.LookRotation(direction, Vector3.up);
+            corps.MoveRotation(Quaternion.Slerp(corps.rotation, cible, vitesseRotation * Time.fixedDeltaTime)); 
+        }
     }
     private void UseItem()
     {
@@ -88,7 +99,7 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKeyDown("f"))
             GetComponent<PlayerHealth>().TakeDamage(25);
 
-        if (Input.GetMouseButtonDown(0))
-            InventoryManager.Instance.UseAmmo();
+        // if (Input.GetMouseButtonDown(0))
+        //     InventoryManager.Instance.UseAmmo();
     }
 }
