@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Train
+  - Enemy
   layers:
   - Default
   - TransparentFX
