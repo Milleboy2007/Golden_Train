@@ -63,4 +63,9 @@ public class InventoryManager : MonoBehaviour
             Debug.Log("No Ammo");
         }
     }
+
+    public int GetAmmoCount()
+    {
+        return ammo_Reserve;
+    }
 }
