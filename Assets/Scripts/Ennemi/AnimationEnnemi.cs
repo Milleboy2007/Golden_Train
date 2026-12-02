@@ -1,32 +1,62 @@
-using System.Data.Common;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class AnimationEnnemi : MonoBehaviour
 {
-    [SerializeField] private EnnemiData data;
-    private Animator animator;
+    [Header("Références")]
+    [SerializeField] private Animator animator;
+    [SerializeField] private float lissageVitesse = 0.1f;
 
-    void Awake()
+    private static readonly int ParamSpeed = Animator.StringToHash("Speed");
+    private static readonly int ParamIsAiming = Animator.StringToHash("isAiming");
+    private static readonly int ParamAttack = Animator.StringToHash("Attack");
+    private static readonly int ParamGetHit = Animator.StringToHash("getHit");
+
+    private NavMeshAgent agent;
+    private EnnemiData data;
+
+    private void Awake()
     {
-        data = GetComponent<EnnemiData>();
-        animator.runtimeAnimatorController = data.animControl;
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
+        agent = GetComponent<NavMeshAgent>();
     }
 
-    // Update is called once per frame
+    public void Initialiser(EnnemiData ennemiData)
+    {
+        data = ennemiData;
+
+        if (animator == null) animator = GetComponentInChildren<Animator>();
+
+        if (animator != null && data != null && data.animControl != null) animator.runtimeAnimatorController = data.animControl;
+    }
+
     void Update()
     {
-        
+        if (animator == null || agent == null) return;
+
+        float vitesseMax = Mathf.Max(agent.speed, 0.01f);
+        float vitesseNormalisee = Mathf.Clamp01(agent.velocity.magnitude / vitesseMax);
+        animator.SetFloat(ParamSpeed, vitesseNormalisee, lissageVitesse, Time.deltaTime);
+    }
+
+    public void DefinirVisee(bool vise)
+    {
+        if (animator == null) return;
+
+        if (data is EnnemiWinchester) animator.SetBool(ParamIsAiming, vise);
     }
 
     public void Attaquer()
     {
-        if(data is EnnemiBatte batteData)
-        {
+        if (animator == null) return;
+        animator.SetTrigger(ParamAttack);
+    }
 
-        }
-        else if (data is EnnemiWinchester winchesterData)
-        {
-            
-        }
+    public void JouerDegats()
+    {
+        if (animator == null) return;
+        animator.SetTrigger(ParamGetHit);
     }
 }

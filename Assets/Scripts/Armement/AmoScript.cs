@@ -8,6 +8,7 @@ public class AmoScript : MonoBehaviour
 
     private Rigidbody rb;
     private int degats;
+    private string tagTireur = "Player";
 
     void Awake()
     {
@@ -20,27 +21,29 @@ public class AmoScript : MonoBehaviour
         Destroy(gameObject, tempsDeVie);
     }
 
-    public void ConfigurerDegats(int montantDegats, Vector3 direction)
+    public void ConfigurerDegats(int montantDegats, Vector3 direction, string tagProprio = "Player")
     {
         degats = montantDegats;
+        tagTireur = tagProprio;
         rb.linearVelocity = direction.normalized * speed;
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.CompareTag("Player") || other.isTrigger) return;
+        if(other.CompareTag(tagTireur) || other.transform.root.CompareTag(tagTireur) || other.isTrigger) return;
 
-        if (other.CompareTag("Enemy"))
+        if (tagTireur == "Player" && other.CompareTag("Enemy"))
         {
             Debug.Log($"Ennemi touche: {other.name} pour {degats} degats");
 
             //TODO: Enlever la vie a l'ennemi
 
-            Destroy(gameObject);
         }
-        else
+        else if (tagTireur == "Enemy" && other.CompareTag("Player"))
         {
-            Destroy(gameObject);
+            other.GetComponent<PlayerHealth>()?.TakeDamage(degats);
         }
+        
+        Destroy(gameObject);
     }
 }
