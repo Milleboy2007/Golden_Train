@@ -996,18 +996,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnnemiBatte
       objectReference: {fileID: 0}
-    - target: {fileID: 9092050792689147994, guid: cda598f42fa843b41bd7825266c711b6, type: 3}
-      propertyPath: joueur
-      value: 
-      objectReference: {fileID: 2081212992}
-    - target: {fileID: 9092050792689147994, guid: cda598f42fa843b41bd7825266c711b6, type: 3}
-      propertyPath: margePerteAggro
-      value: -5.73
-      objectReference: {fileID: 0}
-    - target: {fileID: 9092050792689147994, guid: cda598f42fa843b41bd7825266c711b6, type: 3}
-      propertyPath: distancePatrouille
-      value: 4
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
