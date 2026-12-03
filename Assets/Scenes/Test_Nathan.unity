@@ -1021,10 +1021,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 299276116709298898, guid: 5c6a6a32e9cd99d41a7165107f7732cb, type: 3}
-      propertyPath: joueur
-      value: 
-      objectReference: {fileID: 2081212992}
     - target: {fileID: 1508803181098479366, guid: 5c6a6a32e9cd99d41a7165107f7732cb, type: 3}
       propertyPath: m_Name
       value: EnnemiWinchester
