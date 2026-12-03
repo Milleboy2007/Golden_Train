@@ -37,6 +37,7 @@ public class EnnemiController : MonoBehaviour
     public EnnemiData Data => data;
 
     private float DistancePerteCible => data != null ? data.distanceDetection + margePerteCible : 15f;
+    private PlayerHealth playerHealth;
 
     void Awake()
     {
@@ -49,6 +50,8 @@ public class EnnemiController : MonoBehaviour
             GameObject objetPlayer = GameObject.FindGameObjectWithTag("Player");
             if (objetPlayer != null) player = objetPlayer.transform;
         }
+
+        playerHealth = player.GetComponent<PlayerHealth>();
 
         InitialiserDepuisData();
     }
@@ -83,6 +86,14 @@ public class EnnemiController : MonoBehaviour
     void Update()
     {
         if (data == null || player == null) return;
+
+        if(playerHealth != null && playerHealth.IsDead)
+        {
+            if(etatActuel != Etat.Patrouille) DemarrerPatrouille();
+
+            GererPatrouille(Mathf.Infinity);
+            return;
+        }
 
         float distancePlayer = Vector3.Distance(transform.position, player.position);
 

@@ -87,6 +87,12 @@ public class PlayerAttack : MonoBehaviour
         if(aToucheEnnemi) playerAudioScript?.JouerMeleeImpact();
     }
 
+    void OnDisable()
+    {
+        animationPlayerScript?.SwitchAim(false);
+        cameraSuivie?.DefinirVisee(false);
+    }
+
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;

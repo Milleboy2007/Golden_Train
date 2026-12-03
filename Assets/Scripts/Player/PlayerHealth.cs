@@ -9,16 +9,17 @@ public class PlayerHealth : MonoBehaviour
     private int currentHealth;
     [SerializeField]
     private Image healthBar;
-    private Animator animator;
+    private AnimationPlayer animationPlayer;
     private PlayerDamageEffect PlayerDamageScript;
 
+    public bool IsDead => currentHealth <= 0;
 
     void Start()
     {
         currentHealth = maxHealth;
-        animator = GetComponent<Animator>();
         UpdateSlider();
         PlayerDamageScript = GetComponent<PlayerDamageEffect>();
+        animationPlayer = GetComponent<AnimationPlayer>();
     }
 
 
@@ -38,7 +39,7 @@ public class PlayerHealth : MonoBehaviour
         {
             Debug.Log("Aïe ! Le joueur perd " + damageValue + " PV. Reste : " + currentHealth);
 
-            if (animator != null) animator.SetTrigger("Degats");
+            if (animationPlayer != null) animationPlayer.JouerDegats();
             if (PlayerDamageScript != null) PlayerDamageScript.DeclencherEffet();
 
             UpdateSlider();
@@ -47,22 +48,29 @@ public class PlayerHealth : MonoBehaviour
 
     void Die()
     {
-        //GetComponent<MovePlayer>().DesactiverCommandes();
-        //GetComponent<PlayerAttack>().enabled = false;
 
-        //Rigidbody rb = GetComponent<Rigidbody>();
-        //if (rb != null)
-        //{
-        //    rb.linearVelocity = Vector2.zero;
-        //    rb.simulated = false;
-        //}
+        PlayerController controller = GetComponent<PlayerController>();
+        if(controller != null) controller.enabled = false;
 
-        //animator.SetTrigger("Die");
-        //Invoke("CallGameOver", 2.5f);
+        PlayerAttack attack = GetComponent<PlayerAttack>();
+        if(attack != null) attack.enabled = false;
+
+        Rigidbody rb = GetComponent<Rigidbody>();
+        if(rb != null)
+        {
+            rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
+            rb.angularVelocity = Vector3.zero;
+            rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotation;
+        }
+
+        animationPlayer.JouerMort();
+        Invoke(nameof(CallGameOver), 2.5f);
     }
 
     void CallGameOver()
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         //FindAnyObjectByType<GameManager>().GameOver();
     }
 
