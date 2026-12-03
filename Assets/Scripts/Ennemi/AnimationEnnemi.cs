@@ -11,6 +11,7 @@ public class AnimationEnnemi : MonoBehaviour
     private static readonly int ParamIsAiming = Animator.StringToHash("isAiming");
     private static readonly int ParamAttack = Animator.StringToHash("Attack");
     private static readonly int ParamGetHit = Animator.StringToHash("getHit");
+    private static readonly int ParamDie = Animator.StringToHash("Die");
 
     private NavMeshAgent agent;
     private EnnemiData data;
@@ -58,5 +59,11 @@ public class AnimationEnnemi : MonoBehaviour
     {
         if (animator == null) return;
         animator.SetTrigger(ParamGetHit);
+    }
+
+    public void JouerMort()
+    {
+        if (animator == null) return;
+        animator.SetTrigger(ParamDie);
     }
 }

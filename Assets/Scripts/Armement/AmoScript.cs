@@ -36,7 +36,7 @@ public class AmoScript : MonoBehaviour
         {
             Debug.Log($"Ennemi touche: {other.name} pour {degats} degats");
 
-            //TODO: Enlever la vie a l'ennemi
+            other.GetComponent<EnnemiHealth>()?.TakeDamage(degats);
 
         }
         else if (tagTireur == "Enemy" && other.CompareTag("Player"))
