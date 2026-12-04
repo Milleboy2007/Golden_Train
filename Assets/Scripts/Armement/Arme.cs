@@ -27,7 +27,7 @@ public class Arme : MonoBehaviour
 
     private float tempsNextTir;
     public bool PeutTirer() => Time.time >= tempsNextTir;
-
+    public Vector3 PositionPointDeTir() => pointDeTir.position;
     public bool Tirer(Vector3 direction)
     {
         if(!PeutTirer() || amoPrefab == null || pointDeTir == null) return false;
@@ -42,7 +42,7 @@ public class Arme : MonoBehaviour
 
         if(amoScript != null)
         {
-            amoScript.ConfigurerDegats(degats, dir);
+            amoScript.ConfigurerDegats(degats, dir, transform.root.tag);
         }
 
         JouerFlash();
