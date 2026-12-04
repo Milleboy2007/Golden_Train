@@ -1,50 +1,94 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class CameraSuivie : MonoBehaviour
 {
-    [Header("Paramètres")]
+    [Header("Paramètres TPS")]
     [SerializeField] private Transform player;
     [SerializeField] private float distanceWithPlayer = 5f;
     [SerializeField] private float mouseDPI = 3f;
-    [SerializeField] private Vector3 highDecal = new Vector3(0f, 1.5f, 0f); // Pour regarder les épaules/la tête, pas les pieds
-
-    // Limites pour empêcher la caméra de faire un tour complet verticalement
+    [SerializeField] private Vector3 highDecal = new Vector3(0f, 1.5f, 0f);
     [SerializeField] private float minAngle = -20f;
     [SerializeField] private float maxAngle = 60f;
+    [SerializeField] private float fovTPS = 60f;
 
+    [Header("Paramètres Visée FPS")]
+    [SerializeField] private Vector3 fpsDecal = new Vector3(0f, 1.65f, 0f);
+    [SerializeField] private float fpsMouseDPI = 1.8f;
+    [SerializeField] private float minAngleFPS = -70f;
+    [SerializeField] private float maxAngleFPS = 70f;
+    [SerializeField] private float fovFPS = 48f;
+    [SerializeField] private float vitesseTransition = 12f;
+
+    [Header("Visuel FPS")]
+    [SerializeField] private GameObject viseurUI;
+
+    private Camera cam;
     private float rotationX = 0f;
     private float rotationY = 0f;
 
-    private void Start()
+    private bool estEnVisee;
+    private float distanceActuelle;
+    private Vector3 decalActuel;
+    private float minAngleActuel;
+    private float maxAngleActuel;
+
+    void Awake()
     {
-        // Verrouille le curseur au centre de l'écran et le rend invisible pour le confort de jeu
+        cam = GetComponent<Camera>();
+        distanceActuelle = distanceWithPlayer;
+        decalActuel = highDecal;
+        minAngleActuel = minAngle;
+        maxAngleActuel = maxAngle;
+
+        if (viseurUI != null) viseurUI.SetActive(false);
+    }
+
+    void Start()
+    {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+    }
+
+    public void DefinirVisee(bool actif)
+    {
+        estEnVisee = actif;
+
+        if (viseurUI != null) viseurUI.SetActive(estEnVisee);
     }
 
     private void LateUpdate()
     {
         if (player == null) return;
 
-        // 1. Lire les mouvements de la souris
-        float mouseX = Input.GetAxis("Mouse X") * mouseDPI;
-        float mouseY = Input.GetAxis("Mouse Y") * mouseDPI;
+        // 1. Lire la souris avec la sensibilité adaptée au mode
+        float dpi = estEnVisee ? fpsMouseDPI : mouseDPI;
+        rotationX += Input.GetAxis("Mouse X") * dpi;
+        rotationY -= Input.GetAxis("Mouse Y") * dpi;
 
-        // 2. Additionner ces mouvements aux angles de rotation
-        rotationX += mouseX;
-        rotationY -= mouseY; // On soustrait pour que glisser la souris vers le haut fasse regarder vers le haut
+        // 2. Lisser les limites verticales pour éviter un à-coup en quittant le mode FPS
+        float t = vitesseTransition * Time.deltaTime;
+        minAngleActuel = Mathf.Lerp(minAngleActuel, estEnVisee ? minAngleFPS : minAngle, t);
+        maxAngleActuel = Mathf.Lerp(maxAngleActuel, estEnVisee ? maxAngleFPS : maxAngle, t);
+        rotationY = Mathf.Clamp(rotationY, minAngleActuel, maxAngleActuel);
 
-        // 3. Bloquer l'angle vertical pour ne pas passer sous le sol ou faire des saltos
-        rotationY = Mathf.Clamp(rotationY, minAngle, maxAngle);
+        // 3. Lisser la distance, la hauteur (yeux vs épaules) et le zoom (FOV)
+        float distanceCible = estEnVisee ? 0f : distanceWithPlayer;
+        Vector3 decalCible = estEnVisee ? fpsDecal : highDecal;
 
-        // 4. Calculer la nouvelle rotation
+        distanceActuelle = Mathf.Lerp(distanceActuelle, distanceCible, t);
+        decalActuel = Vector3.Lerp(decalActuel, decalCible, t);
+
+        if (cam != null)
+        {
+            cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, estEnVisee ? fovFPS : fovTPS, t);
+        }
+
+        // 4. Appliquer la rotation et la position
         Quaternion rotationCamera = Quaternion.Euler(rotationY, rotationX, 0f);
+        Vector3 positionVisee = player.position + decalActuel;
+        Vector3 positionCamera = positionVisee - (rotationCamera * Vector3.forward * distanceActuelle);
 
-        // 5. Calculer la position en reculant la caméra par rapport au joueur
-        Vector3 positionVisee = player.position + highDecal;
-        Vector3 positionCamera = positionVisee - (rotationCamera * Vector3.forward * distanceWithPlayer);
-
-        // 6. Appliquer la rotation et la position à la caméra
         transform.rotation = rotationCamera;
         transform.position = positionCamera;
     }
