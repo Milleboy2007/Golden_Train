@@ -182,6 +182,14 @@ PrefabInstance:
       propertyPath: animator
       value: 
       objectReference: {fileID: 3697998500104756558}
+    - target: {fileID: 502815763510662106, guid: cb02497fbba4a7047b4e9d5443b46cf7, type: 3}
+      propertyPath: sonMeleeSwing
+      value: 
+      objectReference: {fileID: 8300000, guid: a65d792d6907f744490c9b15bb70edfe, type: 3}
+    - target: {fileID: 502815763510662106, guid: cb02497fbba4a7047b4e9d5443b46cf7, type: 3}
+      propertyPath: sonMeleeImpact
+      value: 
+      objectReference: {fileID: 8300000, guid: d7ea6b2cca581414e87717a0d085aa62, type: 3}
     - target: {fileID: 2096626939500918968, guid: cb02497fbba4a7047b4e9d5443b46cf7, type: 3}
       propertyPath: m_Controller
       value: 

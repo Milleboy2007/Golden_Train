@@ -33,6 +33,7 @@ public class EnnemiController : MonoBehaviour
     private bool vaVersB = true;
     private float timerPause;
     private float tempsProchaineAttaque;
+    private EnnemiAudio ennemiAudio;
 
     public EnnemiData Data => data;
 
@@ -43,6 +44,7 @@ public class EnnemiController : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         animationEnnemi = GetComponent<AnimationEnnemi>();
+        ennemiAudio = GetComponent<EnnemiAudio>();
         if (armeScript == null) armeScript = GetComponentInChildren<Arme>();
 
         if (player == null)
@@ -193,6 +195,7 @@ public class EnnemiController : MonoBehaviour
             {
                 tempsProchaineAttaque = Time.time + data.cooldownAttaque;
                 animationEnnemi?.Attaquer();
+                ennemiAudio?.JouerMeleeSwing();
 
                 AppliquerDegatsMelee();
             }
@@ -206,7 +209,10 @@ public class EnnemiController : MonoBehaviour
         if (Vector3.Distance(transform.position, player.position) <= dataBatte.attackRange + 0.5f)
         {
             PlayerHealth playerHealthScript = player.GetComponent<PlayerHealth>();
-            if (playerHealthScript != null) playerHealthScript.TakeDamage(dataBatte.degat);
+            if (playerHealthScript != null) {
+                playerHealthScript.TakeDamage(dataBatte.degat);
+                ennemiAudio?.JouerMeleeImpact();
+            }
         }
     }
 
