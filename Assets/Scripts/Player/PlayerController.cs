@@ -96,8 +96,6 @@ public class PlayerController : MonoBehaviour
     {
         if (Input.GetKeyDown("e"))
             InventoryManager.Instance.UseHealthBottle();
-        if (Input.GetKeyDown("f"))
-            GetComponent<PlayerHealth>().TakeDamage(25);
 
         // if (Input.GetMouseButtonDown(0))
         //     InventoryManager.Instance.UseAmmo();
