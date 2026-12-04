@@ -16,6 +16,7 @@ public class AnimationPlayer : MonoBehaviour
     private static readonly int ParametrePunch = Animator.StringToHash("Punch");
     private static readonly int ParametreJump = Animator.StringToHash("Jump");
     private static readonly int ParametreIsAiming = Animator.StringToHash("isAiming");
+    private static readonly int ParametreDie = Animator.StringToHash("Die");
 
     private bool isAiming = false;
     private Vector3 dernierePosition;
@@ -48,6 +49,12 @@ public class AnimationPlayer : MonoBehaviour
     public void JouerDegats() => animator.SetTrigger(ParametreDegats);
     public void JouerPunch() => animator.SetTrigger(ParametrePunch);
     public void JouerJump() => animator.SetTrigger(ParametreJump);
+    public void JouerMort()
+    {
+        SwitchAim(false);
+        animator.ResetTrigger(ParametreDegats);
+        animator.SetTrigger(ParametreDie);
+    }
 
     public void SwitchAim(bool newState)
     {

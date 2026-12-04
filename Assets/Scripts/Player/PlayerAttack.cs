@@ -81,10 +81,16 @@ public class PlayerAttack : MonoBehaviour
             aToucheEnnemi = true;
             Debug.Log($"Coup au corps-a-corps sur {objet.name} pour {meleeDegat} degats!");
 
-            //TODO: Enlever la vie
+            objet.GetComponent<EnnemiHealth>()?.TakeDamage(meleeDegat);
         }
 
         if(aToucheEnnemi) playerAudioScript?.JouerMeleeImpact();
+    }
+
+    void OnDisable()
+    {
+        animationPlayerScript?.SwitchAim(false);
+        cameraSuivie?.DefinirVisee(false);
     }
 
     void OnDrawGizmosSelected()
