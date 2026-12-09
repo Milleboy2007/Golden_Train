@@ -944,11 +944,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1085629952}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &56596529 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1816866219509796305, guid: 060ad472435466845bee1525404d8522, type: 3}
-  m_PrefabInstance: {fileID: 1904278713}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &73029378
 GameObject:
   m_ObjectHideFlags: 0
@@ -2691,12 +2686,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccf37135bc02baf48b209f5a7b0d1469, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraSuivie
-  player: {fileID: 56596529}
+  player: {fileID: 0}
   distanceWithPlayer: 5
   mouseDPI: 3
   highDecal: {x: 0, y: 1.5, z: 0}
   minAngle: -20
   maxAngle: 60
+  fovTPS: 60
+  fpsDecal: {x: 0, y: 1.65, z: 0}
+  fpsMouseDPI: 1.8
+  minAngleFPS: -70
+  maxAngleFPS: 70
+  fovFPS: 48
+  vitesseTransition: 12
+  viseurUI: {fileID: 0}
 --- !u!1 &331468887
 GameObject:
   m_ObjectHideFlags: 0
@@ -3168,6 +3171,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1834999105}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &409241551
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4551337930266286809, guid: c6cc53f3f5ad5dc4aad41abca4c2d587, type: 3}
+      propertyPath: m_Name
+      value: TRAINS COLLIDE
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606260928449814855, guid: c6cc53f3f5ad5dc4aad41abca4c2d587, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 18.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606260928449814855, guid: c6cc53f3f5ad5dc4aad41abca4c2d587, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.38062078
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606260928449814855, guid: c6cc53f3f5ad5dc4aad41abca4c2d587, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606260928449814855, guid: c6cc53f3f5ad5dc4aad41abca4c2d587, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606260928449814855, guid: c6cc53f3f5ad5dc4aad41abca4c2d587, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606260928449814855, guid: c6cc53f3f5ad5dc4aad41abca4c2d587, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606260928449814855, guid: c6cc53f3f5ad5dc4aad41abca4c2d587, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606260928449814855, guid: c6cc53f3f5ad5dc4aad41abca4c2d587, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606260928449814855, guid: c6cc53f3f5ad5dc4aad41abca4c2d587, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606260928449814855, guid: c6cc53f3f5ad5dc4aad41abca4c2d587, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c6cc53f3f5ad5dc4aad41abca4c2d587, type: 3}
 --- !u!1 &410026478
 GameObject:
   m_ObjectHideFlags: 0
@@ -8002,7 +8062,7 @@ Terrain:
   m_GameObject: {fileID: 1018263371}
   m_Enabled: 1
   serializedVersion: 6
-  m_TerrainData: {fileID: 15600000, guid: 7e1f6f6a0e1783c43912c44e29bec04c, type: 2}
+  m_TerrainData: {fileID: 0}
   m_TreeDistance: 5000
   m_TreeBillboardDistance: 50
   m_TreeCrossFadeLength: 5
@@ -17013,6 +17073,7 @@ SceneRoots:
   - {fileID: 691669141}
   - {fileID: 1904278713}
   - {fileID: 1033779597}
+  - {fileID: 409241551}
   - {fileID: 871549471}
   - {fileID: 1018263374}
   - {fileID: 1723684807}
