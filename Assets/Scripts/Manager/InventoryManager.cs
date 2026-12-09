@@ -81,7 +81,7 @@ public class InventoryManager : MonoBehaviour
 
     private void UpdateHUD()
     {
-        // AmmoHUD.text = $": {ammo_Reserve}";
-        // HealthHUD.text = $": {med_BottleCollected}";
+        if(AmmoHUD != null) AmmoHUD.text = $": {ammo_Reserve}";
+        if(HealthHUD != null) HealthHUD.text = $": {med_BottleCollected}";
     }
 }
