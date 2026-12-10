@@ -3,13 +3,13 @@ using UnityEngine;
 public class Ammobox : MonoBehaviour
 {
     [SerializeField] private int valeur = 1;
-    [SerializeField] private string texteInteraction = "Appuyez sur [F] pour ramasser les munitions";
+    [SerializeField] private string texteInteraction = "Appuyez sur [E] pour ramasser les munitions";
 
     private bool joueurProche = false;
 
     private void Update()
     {
-        if (joueurProche && Input.GetKeyDown(KeyCode.F))
+        if (joueurProche && Input.GetKeyDown(KeyCode.E))
         {
             if (InventoryManager.Instance == null)
             {

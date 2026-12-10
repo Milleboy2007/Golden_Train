@@ -3,13 +3,13 @@ using UnityEngine;
 public class MedBottle : MonoBehaviour
 {
     [SerializeField] private int valeur = 1;
-    [SerializeField] private string texteInteraction = "Appuyez sur [F] pour ramasser le soin";
+    [SerializeField] private string texteInteraction = "Appuyez sur [E] pour ramasser le soin";
 
     private bool joueurProche = false;
 
     private void Update()
     {
-        if (joueurProche && Input.GetKeyDown(KeyCode.F))
+        if (joueurProche && Input.GetKeyDown(KeyCode.E))
         {
             if (InventoryManager.Instance == null)
             {

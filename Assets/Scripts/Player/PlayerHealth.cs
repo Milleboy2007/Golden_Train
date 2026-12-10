@@ -3,12 +3,17 @@ using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
-
     [SerializeField, Min(1)]
     private int maxHealth = 100;
     private int currentHealth;
+
     [SerializeField]
     private Image healthBar;
+
+    [Header("Mort Instantanée")]
+    [SerializeField] private string tagMortInstantanee = "";
+    [SerializeField] private LayerMask layerMortInstantanee;
+
     private AnimationPlayer animationPlayer;
     private PlayerDamageEffect PlayerDamageScript;
 
@@ -21,7 +26,6 @@ public class PlayerHealth : MonoBehaviour
         PlayerDamageScript = GetComponent<PlayerDamageEffect>();
         animationPlayer = GetComponent<AnimationPlayer>();
     }
-
 
     public void TakeDamage(int damageValue)
     {
@@ -46,24 +50,46 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    private void OnCollisionEnter(Collision collision)
+    {
+        VerifierContactMortel(collision.gameObject);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        VerifierContactMortel(other.gameObject);
+    }
+
+    private void VerifierContactMortel(GameObject objet)
+    {
+        if (IsDead) return;
+
+        bool bonTag = !string.IsNullOrEmpty(tagMortInstantanee) && objet.CompareTag(tagMortInstantanee);
+        bool bonLayer = (layerMortInstantanee.value & (1 << objet.layer)) != 0;
+
+        if (bonTag || bonLayer)
+        {
+            TakeDamage(currentHealth);
+        }
+    }
+
     void Die()
     {
-
         PlayerController controller = GetComponent<PlayerController>();
-        if(controller != null) controller.enabled = false;
+        if (controller != null) controller.enabled = false;
 
         PlayerAttack attack = GetComponent<PlayerAttack>();
-        if(attack != null) attack.enabled = false;
+        if (attack != null) attack.enabled = false;
 
         Rigidbody rb = GetComponent<Rigidbody>();
-        if(rb != null)
+        if (rb != null)
         {
             rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
             rb.angularVelocity = Vector3.zero;
             rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotation;
         }
 
-        animationPlayer.JouerMort();
+        if (animationPlayer != null) animationPlayer.JouerMort();
         Invoke(nameof(CallGameOver), 2.5f);
     }
 
@@ -71,7 +97,7 @@ public class PlayerHealth : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        //FindAnyObjectByType<GameManager>().GameOver();
+        FindAnyObjectByType<GameManager>().GameOver();
     }
 
     void UpdateSlider()

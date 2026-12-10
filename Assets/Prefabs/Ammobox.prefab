@@ -101,4 +101,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd83fdc3aaa3a874292b22b6128df9ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ammobox
-  valeur: 1
+  valeur: 10
+  texteInteraction: Appuyez sur [F] pour ramasser les munitions

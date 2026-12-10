@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -6,17 +7,24 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
+    [Header("Configuration Scène")]
+    [SerializeField] private string nomSceneMenu = "NomSceneMenu";
+
+    [Header("HUD")]
+    [SerializeField] private TMP_Text texteCompteurEnnemis;
+    [SerializeField] private Button button;
+
     [Header("Panels")]
-    public GameObject instructionPanel;
     public GameObject pausePanel;
     public GameObject gameOverPanel;
     public GameObject winPanel;
 
-    [SerializeField] private Button button;
-
     private int aliveEnemies = 0;
+    private int totalEnemies = 0;
     private bool firstLocomotiveArrived = false;
     private bool hasWon = false;
+
+    public int AliveEnemies => aliveEnemies;
 
     private void Awake()
     {
@@ -33,7 +41,6 @@ public class GameManager : MonoBehaviour
         firstLocomotiveArrived = false;
         hasWon = false;
 
-        if (instructionPanel != null) instructionPanel.SetActive(false);
         if (pausePanel != null) pausePanel.SetActive(false);
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
         if (winPanel != null) winPanel.SetActive(false);
@@ -44,6 +51,7 @@ public class GameManager : MonoBehaviour
             button.interactable = true;
         }
 
+        MettreAJourCompteurEnnemis();
         CursorSwitch(false);
         Time.timeScale = 1f;
     }
@@ -57,12 +65,23 @@ public class GameManager : MonoBehaviour
     public void RegisterEnemy()
     {
         aliveEnemies++;
+        totalEnemies++;
+        MettreAJourCompteurEnnemis();
     }
 
     public void UnregisterEnemy()
     {
         aliveEnemies = Mathf.Max(0, aliveEnemies - 1);
+        MettreAJourCompteurEnnemis();
         CheckWinCondition();
+    }
+
+    private void MettreAJourCompteurEnnemis()
+    {
+        if (texteCompteurEnnemis != null)
+        {
+            texteCompteurEnnemis.text = $"Ennemis restant: {aliveEnemies} / {totalEnemies}";
+        }
     }
 
     public void OnFirstLocomotiveArrived()
@@ -89,29 +108,11 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
     }
 
-    public void OpenInstructions()
-    {
-        if (instructionPanel != null) instructionPanel.SetActive(true);
-        Time.timeScale = 0f;
-    }
-
-    public void CloseInstructions()
-    {
-        if (instructionPanel != null) instructionPanel.SetActive(false);
-        Time.timeScale = 0f;
-    }
-
     public void GameOver()
     {
         CursorSwitch(true);
         if (gameOverPanel != null) gameOverPanel.SetActive(true);
         Time.timeScale = 0f;
-    }
-
-    public void Restart()
-    {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void Pause()
@@ -126,6 +127,27 @@ public class GameManager : MonoBehaviour
         if (pausePanel != null) pausePanel.SetActive(false);
         CursorSwitch(false);
         Time.timeScale = 1f;
+    }
+
+    public void Restart()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void LoadMenu()
+    {
+        Time.timeScale = 1f;
+        CursorSwitch(true);
+
+        if (!string.IsNullOrEmpty(nomSceneMenu))
+        {
+            SceneManager.LoadScene(nomSceneMenu);
+        }
+        else
+        {
+            SceneManager.LoadScene(0);
+        }
     }
 
     public void Quit()

@@ -5178,7 +5178,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Arme
   pointDeTir: {fileID: 8420676725404197826}
   cadenceTir: 0.2
-  degats: 15
+  degats: 25
   amoPrefab: {fileID: 8527648182329289889, guid: 04869d0d6bac81648ab4efd2ee73bf9c, type: 3}
   lumiereFlash: {fileID: 417121799123591325}
   dureeFlash: 0.05

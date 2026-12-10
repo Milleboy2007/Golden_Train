@@ -42,6 +42,8 @@ public class EnnemiHealth : MonoBehaviour
         currentHealth = maxHealth;
 
         if (backgroundLife != null) backgroundLife.SetActive(false);
+
+        GameManager.Instance?.RegisterEnemy();
     }
 
     private void Update()
@@ -94,6 +96,7 @@ public class EnnemiHealth : MonoBehaviour
     private void Die()
     {
         isDead = true;
+        GameManager.Instance?.UnregisterEnemy();
         animationEnnemi?.JouerMort();
 
         if (backgroundLife != null) backgroundLife.SetActive(false);

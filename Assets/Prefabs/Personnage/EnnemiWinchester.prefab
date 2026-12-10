@@ -242,6 +242,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8996556461050435905, guid: fd6a9cf95b81ec54fa969d57cc2710f4, type: 3}
   m_PrefabInstance: {fileID: 4032907715138687528}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5526564739748165462 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -340715106018695810, guid: fd6a9cf95b81ec54fa969d57cc2710f4, type: 3}
+  m_PrefabInstance: {fileID: 4032907715138687528}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45cce691cfc3d4341a2f4628156330d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Arme
 --- !u!1001 &6071717682097444734
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -258,6 +269,10 @@ PrefabInstance:
       propertyPath: animator
       value: 
       objectReference: {fileID: 5285998941154258886}
+    - target: {fileID: -3430567422634555988, guid: cb02497fbba4a7047b4e9d5443b46cf7, type: 3}
+      propertyPath: armeScript
+      value: 
+      objectReference: {fileID: 5526564739748165462}
     - target: {fileID: 2096626939500918968, guid: cb02497fbba4a7047b4e9d5443b46cf7, type: 3}
       propertyPath: m_Controller
       value: 

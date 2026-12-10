@@ -13,6 +13,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float forceSaut = 6f;
     [SerializeField] private float distanceSol = 0.2f;
     [SerializeField] private LayerMask coucheSol = ~0;
+
+    [Header("Echelle")]
+    [SerializeField] private float vitesseGrimpe = 4f;
+    private bool surEchelle;
+    private float inputVertical;
     private bool veutSauter;
     private bool estAuSol;
 
@@ -38,6 +43,7 @@ public class PlayerController : MonoBehaviour
     {
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
+        inputVertical = vertical;
 
         // 1. Obtenir les directions avant et droite de la caméra
         Vector3 camForward = cameraTransform.forward;
@@ -58,19 +64,31 @@ public class PlayerController : MonoBehaviour
 
         if(Input.GetButtonDown("Jump") && estAuSol) veutSauter = true;
         if(Input.GetKeyDown(KeyCode.Escape)) FindAnyObjectByType<GameManager>()?.Pause();
-        
-        UseItem();
+        if (Input.GetKeyDown("f")) InventoryManager.Instance.UseHealthBottle();
     }
 
     private void FixedUpdate()
     {
         estAuSol = Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, distanceSol + 0.1f, coucheSol);
-        if (veutSauter)
+        if (surEchelle)
         {
-            animationPlayerScript.JouerJump();
-            playerAudioScript?.JouerSaut();
-            corps.AddForce(Vector3.up * forceSaut, ForceMode.Impulse);
             veutSauter = false;
+            corps.linearVelocity = Vector3.zero;
+            Vector3 deplacementEchelle = (direction * (vitesse * 0.5f)) + (Vector3.up * inputVertical * vitesseGrimpe);
+            corps.MovePosition(corps.position + deplacementEchelle * Time.fixedDeltaTime);
+        }
+        else
+        {
+            if (veutSauter)
+            {
+                animationPlayerScript.JouerJump();
+                playerAudioScript?.JouerSaut();
+                corps.AddForce(Vector3.up * forceSaut, ForceMode.Impulse);
+                veutSauter = false;
+            }
+
+            corps.MovePosition(corps.position + direction * vitesse * Time.fixedDeltaTime);
+            playerAudioScript?.MettreAJourPas(direction.sqrMagnitude > 0.01f, estAuSol, Time.fixedDeltaTime);
         }
 
         corps.MovePosition(corps.position + direction * vitesse * Time.fixedDeltaTime);
@@ -94,12 +112,18 @@ public class PlayerController : MonoBehaviour
             corps.MoveRotation(Quaternion.Slerp(corps.rotation, cible, vitesseRotation * Time.fixedDeltaTime)); 
         }
     }
-    private void UseItem()
-    {
-        if (Input.GetKeyDown("e"))
-            InventoryManager.Instance.UseHealthBottle();
 
-        // if (Input.GetMouseButtonDown(0))
-        //     InventoryManager.Instance.UseAmmo();
+    public void DefinirSurEchelle(bool actif)
+    {
+        surEchelle = actif;
+        if (corps == null) return;
+
+        corps.useGravity = !actif;
+        if (actif) corps.linearVelocity = Vector3.zero;
+    }
+
+    private void OnDisable()
+    {
+        if (surEchelle) DefinirSurEchelle(false);
     }
 }

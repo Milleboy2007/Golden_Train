@@ -13,11 +13,10 @@ MonoBehaviour:
   m_Name: EnnemiBatte
   m_EditorClassIdentifier: Assembly-CSharp::EnnemiBatte
   animControl: {fileID: 22100000, guid: 68dd58417a74fbe499c16d8cd7591ef5, type: 2}
-  prefabArme: {fileID: 0}
   vieMax: 100
   vitesse: 3.5
   cooldownAttaque: 1.5
-  distanceDetection: 10
+  distanceDetection: 7
   degat: 20
   attackRange: 2
   distanceSuivie: 2
