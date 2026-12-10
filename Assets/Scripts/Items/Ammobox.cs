@@ -1,25 +1,15 @@
-using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Ammobox : MonoBehaviour
 {
     [SerializeField] private int valeur = 1;
+    [SerializeField] private string texteInteraction = "Appuyez sur [F] pour ramasser les munitions";
 
-    [SerializeField] private TMP_Text interactAmmoBox;
     private bool joueurProche = false;
-
-    private void Awake()
-    {
-        if (interactAmmoBox != null)
-        {
-            interactAmmoBox.GameObject().SetActive(false);
-        }
-    }
 
     private void Update()
     {
-        if (joueurProche && Input.GetKeyDown("f"))
+        if (joueurProche && Input.GetKeyDown(KeyCode.F))
         {
             if (InventoryManager.Instance == null)
             {
@@ -28,7 +18,10 @@ public class Ammobox : MonoBehaviour
             }
 
             InventoryManager.Instance.AddAmmo(valeur);
-            interactAmmoBox.GameObject().SetActive(false);
+
+            if (InteractPromptUI.Instance != null)
+                InteractPromptUI.Instance.Hide();
+
             Destroy(gameObject);
         }
     }
@@ -38,37 +31,20 @@ public class Ammobox : MonoBehaviour
         if (!autre.CompareTag("Player"))
             return;
 
-        if (autre.CompareTag("Player"))
-        {
-            joueurProche = true;
-            interactAmmoBox.GameObject().SetActive(true);
+        joueurProche = true;
 
-        }
+        if (InteractPromptUI.Instance != null)
+            InteractPromptUI.Instance.Show(texteInteraction);
     }
 
     private void OnTriggerExit(Collider autre)
     {
-        if (autre.CompareTag("Player"))
-        {
-            interactAmmoBox.GameObject().SetActive(false);
-            joueurProche = false;
-        }
+        if (!autre.CompareTag("Player"))
+            return;
+
+        joueurProche = false;
+
+        if (InteractPromptUI.Instance != null)
+            InteractPromptUI.Instance.Hide();
     }
 }
-
-
-//private void OnTriggerEnter(Collider autre)
-//    {
-//        if (!autre.CompareTag("Player"))
-//            return;
-
-//        if (InventoryManager.Instance == null)
-//        {
-//            Debug.LogError("InventoryManager isn't present.");
-//            return;
-//        }
-
-//        InventoryManager.Instance.AddAmmo(valeur);
-//        Destroy(gameObject);
-//    }
-//}
