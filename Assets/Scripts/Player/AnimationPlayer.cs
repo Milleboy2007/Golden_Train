@@ -9,6 +9,7 @@ public class AnimationPlayer : MonoBehaviour
     [Header("Reglages")]
     [SerializeField] private float vitesseCourse = 5f;
     [SerializeField] private float lissageVitesse = 0.08f;
+    [SerializeField] private string tagEchelle = "Echelle";
 
     private static readonly int ParametreVitesse = Animator.StringToHash("Vitesse");
     private static readonly int ParametreInteraction = Animator.StringToHash("Interaction");
@@ -20,6 +21,7 @@ public class AnimationPlayer : MonoBehaviour
     private static readonly int ParametreIsClimbing = Animator.StringToHash("isClimbing");
 
     private bool isAiming = false;
+    private bool isClimbing = false;
     private Vector3 dernierePosition;
     private float vitesseNormalisee;
 
@@ -46,13 +48,35 @@ public class AnimationPlayer : MonoBehaviour
         animator.SetFloat(ParametreVitesse, vitesseNormalisee, lissageVitesse, Time.deltaTime);
     }
 
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag(tagEchelle))
+            SetClimbing(true);
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag(tagEchelle))
+            SetClimbing(false);
+    }
+
+    public void SetClimbing(bool state)
+    {
+        isClimbing = state;
+        animator.SetBool(ParametreIsClimbing, state);
+    }
+
+    public bool GetClimbingState() => isClimbing;
+
     public void JouerInteraction() => animator.SetTrigger(ParametreInteraction);
     public void JouerDegats() => animator.SetTrigger(ParametreDegats);
     public void JouerPunch() => animator.SetTrigger(ParametrePunch);
     public void JouerJump() => animator.SetTrigger(ParametreJump);
+
     public void JouerMort()
     {
         SwitchAim(false);
+        SetClimbing(false);
         animator.ResetTrigger(ParametreDegats);
         animator.SetTrigger(ParametreDie);
     }
