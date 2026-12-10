@@ -1,26 +1,15 @@
-using TMPro;
-using Unity.VisualScripting;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class MedBottle : MonoBehaviour
 {
     [SerializeField] private int valeur = 1;
+    [SerializeField] private string texteInteraction = "Appuyez sur [F] pour ramasser le soin";
 
-    [SerializeField] private TMP_Text interactMedBottle;
     private bool joueurProche = false;
-
-    private void Awake()
-    {
-        if (interactMedBottle != null)
-        {
-            interactMedBottle.GameObject().SetActive(false);
-        }
-    }
 
     private void Update()
     {
-        if (joueurProche && Input.GetKeyDown("f"))
+        if (joueurProche && Input.GetKeyDown(KeyCode.F))
         {
             if (InventoryManager.Instance == null)
             {
@@ -29,7 +18,10 @@ public class MedBottle : MonoBehaviour
             }
 
             InventoryManager.Instance.AddHealthBottle(valeur);
-            interactMedBottle.GameObject().SetActive(false);
+
+            if (InteractPromptUI.Instance != null)
+                InteractPromptUI.Instance.Hide();
+
             Destroy(gameObject);
         }
     }
@@ -39,20 +31,20 @@ public class MedBottle : MonoBehaviour
         if (!autre.CompareTag("Player"))
             return;
 
-        if (autre.CompareTag("Player"))
-        {
-            joueurProche = true;
-            interactMedBottle.GameObject().SetActive(true);
+        joueurProche = true;
 
-        }
+        if (InteractPromptUI.Instance != null)
+            InteractPromptUI.Instance.Show(texteInteraction);
     }
 
     private void OnTriggerExit(Collider autre)
     {
-        if (autre.CompareTag("Player"))
-        {
-            interactMedBottle.GameObject().SetActive(false);
-            joueurProche = false;
-        }
+        if (!autre.CompareTag("Player"))
+            return;
+
+        joueurProche = false;
+
+        if (InteractPromptUI.Instance != null)
+            InteractPromptUI.Instance.Hide();
     }
 }

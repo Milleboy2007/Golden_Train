@@ -59,7 +59,7 @@ public class CameraSuivie : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (player == null) return;
+        if (player == null || Time.timeScale == 0f) return;
 
         // 1. Lire la souris avec la sensibilité adaptée au mode
         float dpi = estEnVisee ? fpsMouseDPI : mouseDPI;
