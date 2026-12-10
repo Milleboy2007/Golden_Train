@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerController : MonoBehaviour
@@ -56,6 +57,7 @@ public class PlayerController : MonoBehaviour
         direction = Vector3.ClampMagnitude(directionRelative, 1f);
 
         if(Input.GetButtonDown("Jump") && estAuSol) veutSauter = true;
+        if(Input.GetKeyDown(KeyCode.Escape)) FindAnyObjectByType<GameManager>()?.Pause();
         
         UseItem();
     }

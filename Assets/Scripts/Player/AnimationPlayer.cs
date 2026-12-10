@@ -17,6 +17,7 @@ public class AnimationPlayer : MonoBehaviour
     private static readonly int ParametreJump = Animator.StringToHash("Jump");
     private static readonly int ParametreIsAiming = Animator.StringToHash("isAiming");
     private static readonly int ParametreDie = Animator.StringToHash("Die");
+    private static readonly int ParametreIsClimbing = Animator.StringToHash("isClimbing");
 
     private bool isAiming = false;
     private Vector3 dernierePosition;
